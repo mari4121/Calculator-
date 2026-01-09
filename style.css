@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* Calculator container */
+.calculator {
+  width: 300px;
+  padding: 22px;
+  border-radius: 16px;
+  background: #1f1f1f;
+  box-shadow:
+    0 15px 30px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Display */
+.display {
+  width: 100%;
+  height: 65px;
+  padding: 12px;
+  margin-bottom: 18px;
+  font-size: 1.8rem;
+  font-weight: 500;
+  text-align: right;
+  color: #ffffff;
+  background: #111;
+  border: none;
+  border-radius: 10px;
+  box-shadow: inset 0 4px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Buttons grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* General button styling */
+button {
+  height: 55px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: linear-gradient(145deg, #3b3b3b, #2a2a2a);
+  color: #ffffff;
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.4),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.5);
+  transition: all 0.15s ease;
+}
+
+/* Hover effect */
+button:hover {
+  background: linear-gradient(145deg, #4a4a4a, #333333);
+  transform: translateY(-2px);
+}
+
+/* Active / pressed effect */
+button:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Operator buttons */
+button[data-value="+"],
+button[data-value="-"],
+button[data-value="*"],
+button[data-value="/"] {
+  background: linear-gradient(145deg, #ff7a18, #ff9500);
+  color: #fff;
+}
+
+button[data-value="+"]:hover,
+button[data-value="-"]:hover,
+button[data-value="*"]:hover,
+button[data-value="/"]:hover {
+  background: linear-gradient(145deg, #ffa733, #ff8800);
+}
+
+/* Clear button */
+button[data-action="clear"] {
+  background: linear-gradient(145deg, #e53935, #c62828);
+}
+
+button[data-action="clear"]:hover {
+  background: linear-gradient(145deg, #ef5350, #d32f2f);
+}
+
+/* Equals button */
+.equal {
+  grid-column: span 4;
+  height: 60px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  background: linear-gradient(145deg, #43cea2, #185a9d);
+}
+
+.equal:hover {
+  background: linear-gradient(145deg, #5eead4, #1e88e5);
+}
